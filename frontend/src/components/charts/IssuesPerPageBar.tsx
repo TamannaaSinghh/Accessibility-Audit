@@ -37,7 +37,7 @@ export default function IssuesPerPageBar({ data }: IssuesPerPageBarProps) {
       </h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 20, top: 5, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(79, 117, 162, 0.18)" />
           <XAxis type="number" stroke="var(--text-muted)" fontSize={12} />
           <YAxis
             type="category"
@@ -48,7 +48,7 @@ export default function IssuesPerPageBar({ data }: IssuesPerPageBarProps) {
           />
           <Tooltip
             contentStyle={{
-              background: 'var(--bg-card)',
+              background: 'rgba(255,255,255,0.98)',
               border: '1px solid var(--border)',
               borderRadius: 8,
               color: 'var(--text-primary)',

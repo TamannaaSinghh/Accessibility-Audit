@@ -46,15 +46,16 @@ export default function UrlInput({ onSubmit, loading }: UrlInputProps) {
         display: 'flex',
         gap: 12,
         alignItems: 'stretch',
+        flexWrap: 'wrap',
       }}>
-        <div style={{ flex: 1, position: 'relative' }}>
+        <div style={{ flex: 1, position: 'relative', minWidth: 250 }}>
           <div style={{
             position: 'absolute',
             left: 16,
             top: '50%',
             transform: 'translateY(-50%)',
-            color: 'var(--text-muted)',
-            fontSize: 18,
+            color: 'var(--primary-dark)',
+            fontSize: 17,
           }}>
             🌐
           </div>
@@ -70,19 +71,19 @@ export default function UrlInput({ onSubmit, loading }: UrlInputProps) {
             disabled={loading}
             style={{
               width: '100%',
-              padding: '16px 16px 16px 44px',
+              padding: '14px 14px 14px 42px',
               borderRadius: 12,
               border: `1px solid ${error ? 'var(--critical)' : 'var(--border)'}`,
-              background: 'var(--bg-card)',
+              background: 'rgba(255,255,255,0.95)',
               color: 'var(--text-primary)',
-              fontSize: 16,
+              fontSize: 15,
               fontFamily: 'inherit',
               outline: 'none',
               transition: 'all 0.3s ease',
             }}
             onFocus={(e) => {
               e.target.style.borderColor = 'var(--primary)';
-              e.target.style.boxShadow = '0 0 20px rgba(108, 99, 255, 0.2)';
+              e.target.style.boxShadow = '0 0 0 3px rgba(40, 119, 200, 0.15)';
             }}
             onBlur={(e) => {
               e.target.style.borderColor = error ? 'var(--critical)' : 'var(--border)';
@@ -95,7 +96,7 @@ export default function UrlInput({ onSubmit, loading }: UrlInputProps) {
           type="submit"
           disabled={loading}
           className="btn-primary"
-          style={{ whiteSpace: 'nowrap' }}
+          style={{ whiteSpace: 'nowrap', minWidth: 160 }}
         >
           <span>{loading ? '⏳ Starting...' : '🚀 Start Scan'}</span>
         </button>

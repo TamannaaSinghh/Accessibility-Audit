@@ -49,8 +49,8 @@ export default function IssueTable({ issues }: IssueTableProps) {
                 padding: '6px 14px',
                 borderRadius: 8,
                 border: `1px solid ${filter === f ? 'var(--primary)' : 'var(--border)'}`,
-                background: filter === f ? 'rgba(108, 99, 255, 0.2)' : 'transparent',
-                color: filter === f ? 'var(--primary-light)' : 'var(--text-secondary)',
+                background: filter === f ? 'rgba(40, 119, 200, 0.12)' : 'rgba(255,255,255,0.6)',
+                color: filter === f ? 'var(--primary-dark)' : 'var(--text-secondary)',
                 fontSize: 12,
                 fontWeight: 500,
                 cursor: 'pointer',
@@ -76,7 +76,7 @@ export default function IssueTable({ issues }: IssueTableProps) {
             padding: '10px 16px',
             borderRadius: 8,
             border: '1px solid var(--border)',
-            background: 'var(--bg-surface)',
+            background: 'rgba(255,255,255,0.85)',
             color: 'var(--text-primary)',
             fontSize: 14,
             fontFamily: 'inherit',
@@ -111,10 +111,11 @@ export default function IssueTable({ issues }: IssueTableProps) {
                   </td>
                   <td>
                     <code style={{
-                      background: 'rgba(108, 99, 255, 0.1)',
+                      background: 'rgba(40, 119, 200, 0.1)',
                       padding: '2px 8px',
                       borderRadius: 4,
                       fontSize: 12,
+                      color: 'var(--accent)',
                     }}>
                       {issue.ruleId}
                     </code>
@@ -133,7 +134,7 @@ export default function IssueTable({ issues }: IssueTableProps) {
                       <div style={{
                         marginTop: 12,
                         padding: 12,
-                        background: 'var(--bg-surface)',
+                        background: 'rgba(239, 244, 250, 0.75)',
                         borderRadius: 8,
                         fontSize: 12,
                       }}>
@@ -148,7 +149,7 @@ export default function IssueTable({ issues }: IssueTableProps) {
                           <pre style={{
                             marginTop: 4,
                             padding: 8,
-                            background: 'rgba(255,23,68,0.05)',
+                            background: 'rgba(217, 37, 74, 0.07)',
                             borderRadius: 4,
                             overflowX: 'auto',
                             color: 'var(--text-secondary)',

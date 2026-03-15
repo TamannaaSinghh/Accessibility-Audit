@@ -16,8 +16,6 @@ export default function TestingPage({ params }: TestingPageProps) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
-
     async function pollStatus() {
       try {
         const data = await getScanStatus(scanId);
@@ -40,7 +38,7 @@ export default function TestingPage({ params }: TestingPageProps) {
     pollStatus();
 
     // Then poll every 2 seconds
-    interval = setInterval(pollStatus, 2000);
+    const interval = setInterval(pollStatus, 2000);
 
     return () => clearInterval(interval);
   }, [scanId, router]);

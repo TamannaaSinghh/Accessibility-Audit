@@ -25,11 +25,11 @@ export default function DownloadButtons({ scanId }: DownloadButtonsProps) {
         }}>
           Export Reports
         </h3>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-          Download full accessibility report
+        <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+          Download complete accessibility output bundle
         </p>
       </div>
-      <div style={{ display: 'flex', gap: 12 }}>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <a
           href={getPdfReportUrl(scanId)}
           target="_blank"

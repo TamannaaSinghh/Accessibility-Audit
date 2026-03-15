@@ -71,7 +71,7 @@ export default function SeverityPie({ data }: SeverityPieProps) {
           </Pie>
           <Tooltip
             contentStyle={{
-              background: 'var(--bg-card)',
+              background: 'rgba(255,255,255,0.98)',
               border: '1px solid var(--border)',
               borderRadius: 8,
               color: 'var(--text-primary)',

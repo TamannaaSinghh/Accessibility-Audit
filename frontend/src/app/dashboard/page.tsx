@@ -47,7 +47,7 @@ function DashboardContent() {
         justifyContent: 'center',
         minHeight: '100vh',
       }}>
-        <div className="animate-pulse-slow" style={{ fontSize: 18, color: 'var(--text-muted)' }}>
+        <div className="animate-pulse-slow" style={{ fontSize: 18, color: 'var(--text-secondary)' }}>
           Loading results...
         </div>
       </div>
@@ -75,43 +75,29 @@ function DashboardContent() {
   const { scan, issues, analytics } = results;
 
   return (
-    <main style={{ padding: '32px 20px', maxWidth: 1200, margin: '0 auto' }}>
-      {/* Header */}
-      <div style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-start',
-        marginBottom: 32,
-        flexWrap: 'wrap',
-        gap: 16,
-      }}>
-        <div>
-          <h1 style={{
-            fontSize: 28,
-            fontWeight: 700,
-            background: 'linear-gradient(135deg, var(--primary-light), var(--accent))',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            marginBottom: 4,
-          }}>
-            Accessibility Report
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>
-            {scan.url}
-          </p>
-          <p style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 4 }}>
-            Scanned {scan.pagesScanned} pages · {scan.issuesFound} issues found · {new Date(scan.createdAt).toLocaleString()}
-          </p>
+    <main className="page-shell" style={{ paddingTop: 24 }}>
+      <section className="glass-card fade-in" style={{ marginBottom: 20, padding: '20px clamp(16px, 3.5vw, 30px)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14 }}>
+          <div>
+            <p className="section-kicker" style={{ marginBottom: 8 }}>Scan Report</p>
+            <h1 style={{ fontSize: 'clamp(24px, 3.6vw, 38px)', lineHeight: 1.15, marginBottom: 6 }}>
+              Accessibility Dashboard
+            </h1>
+            <p style={{ color: 'var(--text-secondary)', fontSize: 14, wordBreak: 'break-all' }}>{scan.url}</p>
+            <p style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 8 }}>
+              Scanned {scan.pagesScanned} pages · {scan.issuesFound} issues · {new Date(scan.createdAt).toLocaleString()}
+            </p>
+          </div>
+          <button onClick={() => router.push('/')} className="btn-secondary">← New Scan</button>
         </div>
-        <button
-          onClick={() => router.push('/')}
-          className="btn-secondary"
-        >
-          ← New Scan
-        </button>
-      </div>
 
-      {/* Score + Severity Row */}
+        <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+          <div className="soft-pill" style={{ justifyContent: 'center', width: '100%' }}>Score: {scan.score}/100</div>
+          <div className="soft-pill" style={{ justifyContent: 'center', width: '100%' }}>Pages: {scan.pagesScanned}</div>
+          <div className="soft-pill" style={{ justifyContent: 'center', width: '100%' }}>Issues: {scan.issuesFound}</div>
+        </div>
+      </section>
+
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
@@ -122,7 +108,6 @@ function DashboardContent() {
         <SeverityPie data={analytics.severityDistribution} />
       </div>
 
-      {/* Charts Row */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
@@ -133,12 +118,10 @@ function DashboardContent() {
         <WcagComplianceBar data={analytics.wcagCompliance} />
       </div>
 
-      {/* Download buttons */}
       <div style={{ marginBottom: 20 }}>
         <DownloadButtons scanId={scanId!} />
       </div>
 
-      {/* Issue Explorer */}
       <IssueTable issues={issues} />
     </main>
   );
@@ -153,7 +136,7 @@ export default function DashboardPage() {
         justifyContent: 'center',
         minHeight: '100vh',
       }}>
-        <div className="animate-pulse-slow" style={{ fontSize: 18, color: 'var(--text-muted)' }}>
+        <div className="animate-pulse-slow" style={{ fontSize: 18, color: 'var(--text-secondary)' }}>
           Loading dashboard...
         </div>
       </div>
